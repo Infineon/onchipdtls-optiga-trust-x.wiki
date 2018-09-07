@@ -6,6 +6,10 @@
 
   * [Introduction](#introduction)
   * [Project Structure](#project_structure)
+  * [Datagramm Transport Layer Security Protocol (DTLS)](#dtls)
+      * [Introduction to DTLS](#dtls_intro) 
+      * [Generic DTLS 1.2 handshake](#dtls_generic_flow) 
+      * [On-chip DTLS 1.2 with OPTIGA™ Trust X](#dtls_optiga_flow) 
   * [Getting the code](#getting_the_code)
   * [Getting DAVE™](#getting_dave)
   * [Work with Get Started project in DAVE™](#work_with_project)
@@ -22,13 +26,13 @@
 <a name="project_structure"></a>
 ## Project structure
 The project consist of the DAVE™ specific files and folders, and an integrated git submodule from the OPTIGA™ Trust X hostcode [repository][optiga_repo].
-This is a ready to work DAVE™ project prepared to demonstarte features of the OPTIGA™ Trust X security chip.
+This is a ready to work DAVE™ project prepared to demonstrate features of the OPTIGA™ Trust X security chip.
 
-<a name="getting_the_code"></a>
+<a name="dtls"></a>
 ## Datagramm Transport Layer Security Protocol (DTLS)
 
-
-### DTLS Protocol
+<a name="dtls_intro"></a>
+### Introduction to DTLS
    [TLS](https://tools.ietf.org/html/rfc2246) is the most widely deployed protocol for securing network
    traffic.  It is widely used for protecting Web traffic and for e-mail
    protocols such as IMAP and POP.  The primary advantage
@@ -44,8 +48,7 @@ This is a ready to work DAVE™ project prepared to demonstarte features of the 
    protocols are increasingly popular.  (Note that SIP can run over both
    TCP and UDP, but that there are situations in which [UDP](https://tools.ietf.org/html/rfc768) is
    preferable.)  Currently, designers of these applications are faced
-   with a number of unsatisfactory choices.  First, they can use [IPsec](https://tools.ietf.org/html/rfc4301)
-   .  However, for a number of reasons detailed in [RFC5406](https://tools.ietf.org/html/rfc5406),
+   with a number of unsatisfactory choices.  First, they can use [IPsec](https://tools.ietf.org/html/rfc4301).  However, for a number of reasons detailed in [RFC5406](https://tools.ietf.org/html/rfc5406),
    this is only suitable for some applications.  Second, they can design
    a custom application layer security protocol.  Unfortunately,
    although application layer security protocols generally provide
@@ -78,7 +81,10 @@ This is a ready to work DAVE™ project prepared to demonstarte features of the 
 
 For more details about the protocol please refer to the standard ([RFC6347](https://tools.ietf.org/html/rfc6347)).
 
-### Typical DTLS 1.2 handshake
+[Top](#top)
+
+<a name="dtls_generic_flow"></a>
+### Generic DTLS 1.2 handshake
 
 The figure below depicts DTLS message flights for full Handshake.
 
@@ -110,11 +116,16 @@ The figure below depicts DTLS message flights for full Handshake.
 ```
 <MessageType>* - optional
   
+[Top](#top)
+
+<a name="dtls_optiga_flow"></a>
 ### On-chip DTLS 1.2 with OPTIGA™ Trust X
 
 Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the OPTIGA™ Trust X
 
 ![On-chip DTLS](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_stack_onchipdtls.jpg)
+
+[Top](#top)
 
 <a name="getting_the_code"></a>
 ## Getting the code
@@ -123,12 +134,15 @@ There are several ways to get the code:
 ```
 git clone --recursive https://github.com/Infineon/getstarted-optiga-trust-x.git
 ```
-2) Alternatively you can download a [zip package](https://github.com/Infineon/getstarted-optiga-trust-x/archive/master.zip) and import it into DAVE™.
+2) Alternatively you can download a [zip package](https://github.com/Infineon/onchipdtls-optiga-trust-x/archive/master.zip) and import it into DAVE™.
+
+[Top](#top)
 
 <a name="getting_dave"></a>
 ## Getting DAVE™
 You can download the latest version of DAVE™ IDE from the [official website](https://infineoncommunity.com/dave-download_ID645). You need to get used to the concept of Eclipse IDE.
 
+[Top](#top)
 <a name="work_with_project"></a>
 ## Work with Get Started project in DAVE™
 
