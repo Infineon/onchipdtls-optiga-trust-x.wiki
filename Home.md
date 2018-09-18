@@ -154,8 +154,8 @@ Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the 
 ### Getting the code
 There are several ways to get the code:
 1) clone the repository with the [Git GUI](https://gitforwindows.org/) by issuing the following command
-```
-git clone --recursive https://github.com/Infineon/onchipdtls-optiga-trust-x.git
+```console
+foo@bar:~$ git clone --recursive https://github.com/Infineon/onchipdtls-optiga-trust-x.git
 ```
 2) Alternatively you can download a [zip package](https://github.com/Infineon/onchipdtls-optiga-trust-x/archive/master.zip) and import it into DAVE™.
 
@@ -222,6 +222,16 @@ The result debug session should be similar to the figure below
 
 <a name="setting_up_dtls_server"></a>
 ## Setting up DTLS Server
+
+The command should be following
+
+```console
+foo@bar:~$ openssl s_server -dtls1_2 -cipher ECDHE-ECDSA-AES128-CCM8 -accept 50000 \
+-cert OPTIGA_Trust_X_InfineonTestServer_EndEntity.pem \
+-key OPTIGA_Trust_X_InfineonTestServer_EndEntity_KeyPair.pem \
+-CAfile OPTIGA_Trust_X_trusted_CAs.pem \
+-Verify 1 -verify_return_error -debug -state
+```
 
 <a name="Testing"></a>
 ## Testing
