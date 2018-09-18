@@ -39,7 +39,7 @@ One possible setup is depicted below:
 
 ![On-chip DTLS Setup](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_stack_onchipdtls_setup.jpg)
 
-Alternativly you can configure your PC or laptop to works as an DTLS Server
+_Note: Alternatively you can configure your PC/laptop to work as an DTLS Server. However your system should not have firewall rules for UDP port 50000._
 
 <a name="code_footprint"></a>
 ## Code footprint
@@ -155,7 +155,7 @@ Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the 
 There are several ways to get the code:
 1) clone the repository with the [Git GUI](https://gitforwindows.org/) by issuing the following command
 ```
-git clone --recursive https://github.com/Infineon/getstarted-optiga-trust-x.git
+git clone --recursive https://github.com/Infineon/onchipdtls-optiga-trust-x.git
 ```
 2) Alternatively you can download a [zip package](https://github.com/Infineon/onchipdtls-optiga-trust-x/archive/master.zip) and import it into DAVE™.
 
