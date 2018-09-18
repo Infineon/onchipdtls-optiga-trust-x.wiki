@@ -5,18 +5,23 @@
 [tocstart]: # (toc start)
 
   * [Introduction](#introduction)
+  * [Code footprint](#code_footprint)
   * [Project Structure](#project_structure)
+  * [Setup overview](#setup_overview)
+  * [Code footprint](#code_footptint)
   * [Datagramm Transport Layer Security Protocol (DTLS)](#dtls)
       * [Introduction to DTLS](#dtls_intro) 
       * [Generic DTLS 1.2 handshake](#dtls_generic_flow) 
       * [On-chip DTLS 1.2 with OPTIGA™ Trust X](#dtls_optiga_flow) 
-  * [Getting the code](#getting_the_code)
-  * [Getting DAVE™](#getting_dave)
-  * [Work with Get Started project in DAVE™](#work_with_project)
-      * [Import](#import_project)
-      * [Build](#build_project)
-      * [Flash and Debug](#flash_debug_project)
-  * [Code footprint](#code_footprint)
+  * [Setting up DTLS Client](#setting_up_dtls_client)
+      * [Getting the code](#getting_the_code)
+      * [Getting DAVE™](#getting_dave)
+      * [Work with Get Started project in DAVE™](#work_with_project)
+          * [Import](#import_project)
+          * [Build](#build_project)
+          * [Flash and Debug](#flash_debug_project)
+  * [Setting up DTLS Server](#setting_up_dtls_server)
+  * [Testing](#testing)
 
 [tocend]: # (toc end)
 
@@ -27,6 +32,21 @@
 ## Project structure
 The project consist of the DAVE™ specific files and folders, and an integrated git submodule from the OPTIGA™ Trust X hostcode [repository][optiga_repo].
 This is a ready to work DAVE™ project prepared to demonstrate features of the OPTIGA™ Trust X security chip.
+
+<a name="setup_overview"></a>
+## Setup overview
+One possible setup is depicted below:
+
+![On-chip DTLS Setup](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_stack_onchipdtls_setup.jpg)
+
+Alternativly you can configure your PC or laptop to works as an DTLS Server
+
+<a name="code_footprint"></a>
+## Code footprint
+
+All measurements in [this](https://github.com/Infineon/optiga-trust-x/wiki/Code-Footprint) Wiki entry were performed with the setup explained above 
+
+[Top](#top)
 
 <a name="dtls"></a>
 ## Datagramm Transport Layer Security Protocol (DTLS)
@@ -127,8 +147,11 @@ Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the 
 
 [Top](#top)
 
+<a name="setting_up_dtls_client"></a>
+## Setting Up DTLS Client
+
 <a name="getting_the_code"></a>
-## Getting the code
+### Getting the code
 There are several ways to get the code:
 1) clone the repository with the [Git GUI](https://gitforwindows.org/) by issuing the following command
 ```
@@ -139,15 +162,15 @@ git clone --recursive https://github.com/Infineon/getstarted-optiga-trust-x.git
 [Top](#top)
 
 <a name="getting_dave"></a>
-## Getting DAVE™
+### Getting DAVE™
 You can download the latest version of DAVE™ IDE from the [official website](https://infineoncommunity.com/dave-download_ID645). You need to get used to the concept of Eclipse IDE.
 
 [Top](#top)
 <a name="work_with_project"></a>
-## Work with Get Started project in DAVE™
+### Work with Get Started project in DAVE™
 
 <a name="import_project"></a>
-### Import
+#### Import
 Open the follwing dialog window _File->Import...->Infineon->DAVE Project_
 Depending on how did you get you have two options:
 1. If you have cloned the repository then set "Select Root Directory" and browse till the cloned getstarted-optiga-trust-x folder. In this case you should see the _xmc\_application_ project appear. Figure below depicts the final result.
@@ -167,7 +190,7 @@ The final project should be similar to what is depicted in the picture below
 [Top](#top)
 
 <a name="build_project"></a>
-### Build
+#### Build
 To build the project you need to press the _Project->Build Active Project_ menu item. Below you can find a successful build output in a console
 
 ![Build Result][build]
@@ -175,7 +198,7 @@ To build the project you need to press the _Project->Build Active Project_ menu 
 [Top](#top)
 
 <a name="flash_debug_project"></a>
-### Flash and Debug
+#### Flash and Debug
 OPTIGA™ Trust X evaluation kit has build-in debugger, which can be accessed via the Micro USB Port on the **right** side, as depicted below.
 
 <p align="center">
@@ -197,12 +220,11 @@ The result debug session should be similar to the figure below
 
 ![DAVE™ Debug][debugsession]
 
-<a name="code_footprint"></a>
-## Code footprint
+<a name="setting_up_dtls_server"></a>
+## Setting up DTLS Server
 
-All measurements in [this](https://github.com/Infineon/optiga-trust-x/wiki/Code-Footprint) Wiki entry were performed with the setup explained above 
-
-[Top](#top)
+<a name="Testing"></a>
+## Testing
 
 [dave_import]: https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_getstarted_import.jpg
 [dave_import_1]: https://raw.githubusercontent.com/Infineon/Assets/master/Pictures/optiga_trust_x_getstarted_import_1.jpg
