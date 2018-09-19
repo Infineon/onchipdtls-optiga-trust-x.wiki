@@ -21,6 +21,10 @@
           * [Build](#build_project)
           * [Flash and Debug](#flash_debug_project)
   * [Setting up DTLS Server](#setting_up_dtls_server)
+      * [Establishing communication between server and client](#establishing_communication)
+          * [Configuration for Windows](#configuration_windows)
+          * [Configuration for Raspberry Pi/Linux](#configuration_linux)
+      * [OpenSSL Configuration](#openssl_configuration)
   * [Testing](#testing)
 
 [tocend]: # (toc end)
@@ -220,9 +224,28 @@ The result debug session should be similar to the figure below
 
 ![DAVE™ Debug][debugsession]
 
+[Top](#top)
+
 <a name="setting_up_dtls_server"></a>
 ## Setting up DTLS Server
 
+<a name="establishing_communication"></a>
+### Establishing communication between the Server and the Client
+
+Depending on your particular setup you might follow different paths
+
+<a name="configuration_windows"></a>
+#### Configuration for Windows
+
+[Top](#top)
+<a name="configuration_linux"></a>
+#### Configuration for Raspberry Pi/Linux
+
+[Top](#top)
+<a name="openssl_configuration"></a>
+### OpenSSL Configuration
+
+As a counterpart for the on-chip DTLS Client we use OpenSSL configured as DTLS Server. 
 The command should be following
 
 ```console
@@ -232,6 +255,18 @@ foo@bar:~$ openssl s_server -dtls1_2 -cipher ECDHE-ECDSA-AES128-CCM8 -accept 500
 -CAfile OPTIGA_Trust_X_trusted_CAs.pem \
 -Verify 1 -verify_return_error -debug -state
 ```
+* `s_server` Work as a server
+* `-dtls1_2` Support only DTLS 1.2 Security protocol
+* `-cipher ECDHE-ECDSA-AES128-CCM8` Support only TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 TLS ciphersuite
+* `-accept 50000` Accept incoming connections on port 50000
+* `-cert OPTIGA_Trust_X_InfineonTestServer_EndEntity.pem` A Test Server [**Certificate**](https://github.com/Infineon/Assets/raw/master/Tools/OPTIGA_Trust_X_InfineonTestServer_EndEntity.pem)  
+* `-key OPTIGA_Trust_X_InfineonTestServer_EndEntity_Key.pem` A [**private key**](https://github.com/Infineon/Assets/raw/master/Tools/OPTIGA_Trust_X_InfineonTestServer_EndEntity_KeyPair.pem) of the Test Server Certificate, which the DTLS Server will use for its authentication
+* `-CAfile OPTIGA_Trust_X_trusted_CAs.pem` A [**Collection of CAs**](https://github.com/Infineon/Assets/raw/master/Tools/OPTIGA_Trust_X_trusted_CAs.pem), which the server uses to build a chain of trust
+* `-Verify 1` Request Client Authentication (Certificate and its verification)
+* `-verify_return_error` Abort the command if Client's authentication failed
+* `-debug -state` output debug messages
+
+[Top](#top)
 
 <a name="Testing"></a>
 ## Testing
