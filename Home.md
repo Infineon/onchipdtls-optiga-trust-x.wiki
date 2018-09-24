@@ -250,7 +250,7 @@ Configuration of Ethernet IP settings
 
 ![PC Configuration](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_pc_ether_config.jpg)
 
-_Note: Please note, your firewall settings should should allow incoming connections on port 50000_
+_Note: Please note, your firewall settings should allow incoming connections on port 50000_
 
 [Top](#top)
 <a name="configuration_linux"></a>
