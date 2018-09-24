@@ -239,6 +239,19 @@ Depending on your particular setup you might follow different paths
 <a name="configuration_windows"></a>
 #### Windows
 
+For UDP communication either one of the below must be present
+1. Ethernet port (wired)
+2. USB Ethernet Adapter driver in case of using USB Ethernet Adapter. Link to download the driver for USB Ethernet Adapter (EDIMAX EU-4208): [Adapter Driver](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/global/network_adapters_usb_adapters/eu-4208)
+
+Configuration of Ethernet IP settings
+
+* Assign a static IP address to either PC LAN network interface if the LAN cable is directly connected to the PC Ethernet port or to LAN network interface of the Ethernet adapter if the LAN cable is connected to PC using USB Ethernet adapter.
+* The IP address 192.168.0.2 which is shown in the figure below is used for indication purpose only. It can be changed according to user’s preference
+
+![PC Configuration](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_pc_ether_config.jpg)
+
+_Note: Please note, your firewall settings should should allow incoming connections on port 50000_
+
 [Top](#top)
 <a name="configuration_linux"></a>
 #### Raspberry Pi
@@ -290,19 +303,6 @@ To configure the static network interface:
 
 <a name="configuration_openssl_windows"></a>
 #### Windows
-
-For UDP communication either one of the below must be present
-1. Ethernet port (wired)
-2. USB Ethernet Adapter driver in case of using USB Ethernet Adapter. Link to download the driver for USB Ethernet Adapter (EDIMAX EU-4208): [Adapter Driver](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/global/network_adapters_usb_adapters/eu-4208)
-
-Configuration of Ethernet IP settings
-
-* Assign a static IP address to either PC LAN network interface if the LAN cable is directly connected to the PC Ethernet port or to LAN network interface of the Ethernet adapter if the LAN cable is connected to PC using USB Ethernet adapter.
-* The IP address 192.168.0.2 which is shown in the figure below is used for indication purpose only. It can be changed according to user’s preference
-
-![PC Configuration](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_pc_ether_config.jpg)
-
-_Note: Please note, your firewall settings should should allow incoming connections on port 50000_
 
 <a name="configuration_openssl_linux"></a>
 #### Raspberry Pi
