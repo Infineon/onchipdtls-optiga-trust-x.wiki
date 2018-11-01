@@ -5,7 +5,6 @@
 [tocstart]: # (toc start)
 
   * [Introduction](#introduction)
-  * [Code footprint](#code_footprint)
   * [Project Structure](#project_structure)
   * [Setup overview](#setup_overview)
   * [Code footprint](#code_footptint)
@@ -36,7 +35,7 @@
 
 <a name="project_structure"></a>
 ## Project structure
-The project consist of the DAVE™ specific files and folders, and an integrated git submodule from the OPTIGA™ Trust X hostcode [repository][optiga_repo].
+The project consist of the DAVE™ specific files and folders, and an integrated git submodule from the OPTIGA™ Trust X Application Notes Framework [repository][optiga_repo].
 This is a ready to work DAVE™ project prepared to demonstrate features of the OPTIGA™ Trust X security chip.
 
 <a name="setup_overview"></a>
