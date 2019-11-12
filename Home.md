@@ -160,7 +160,7 @@ Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the 
 There are several ways to get the code:
 1) clone the repository with the [Git GUI](https://gitforwindows.org/) by issuing the following command
 ```console
-foo@bar:~$ git clone --recursive https://github.com/Infineon/onchipdtls-optiga-trust-x.git
+foo@bar:~$ git clone --recurse-submodules https://github.com/Infineon/onchipdtls-optiga-trust-x.git
 ```
 2) Alternatively you can download a [zip package](https://github.com/Infineon/onchipdtls-optiga-trust-x/archive/master.zip) and import it into DAVE™.
 
